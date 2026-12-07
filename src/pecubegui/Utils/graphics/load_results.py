@@ -30,7 +30,7 @@ class dataSets:
         self.fileList = fileList
         self.folderName = folderName
         self.SampleFile = SampleFile+".csv"
-        self.Data_path = os.path.join(conf.PecubeFolderPath,self.folderName,"Data",SampleFile)
+        self.Data_path = os.path.join(conf.PecubeFolderPath,self.folderName,"data",SampleFile)
         # self.GrainID = GrainID
         # Datasets array
         self.MainDataset = xr.Dataset()
