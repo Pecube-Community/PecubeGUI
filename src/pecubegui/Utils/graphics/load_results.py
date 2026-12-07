@@ -46,7 +46,7 @@ class dataSets:
         """
         
         # Path to output directory
-        self.Output_path = os.path.join(conf.PecubeFolderPath,self.folderName,"Output")
+        self.Output_path = os.path.join(conf.PecubeFolderPath,self.folderName,"output")
         # print(self.Output_path)
         #### Search file name and load data in xarray dataset ####
         if os.path.exists(os.path.join(self.Output_path,"CompareAGE.csv")):
