@@ -344,9 +344,9 @@ class GraphWin(pvqt.MainWindow):
         if int(self.ParametersInput.DParameters[conf.Variable_names['Mode_age_computation']]) == 2:
             self.dataFiles.append(self.ParametersInput.DParameters['data_folder']+".csv")
  
-        if os.path.exists(os.path.join(self.PecubePath,self.folderName,"output","Compare43He.csv")):
+        if os.path.exists(os.path.join(self.PecubePath,self.folderName,"output",conf.Variable_names["4He/3He output file"])):
             self.DataCombo.addItem("4He/3He data")
-            self.dataFiles.append("Compare43He.csv")
+            self.dataFiles.append(conf.Variable_names["4He/3He output file"])
             self.dataFiles.append(conf.Variable_names["43_inputFile"])
             
         if not self.DataCombo.currentText():
@@ -718,7 +718,7 @@ class GraphWin(pvqt.MainWindow):
             self.loadData(0)
             
         elif d.currentText() == '4He/3He data':
-            Compare43 = self.dataset.MainDataset.filter_by_attrs(description="Compare43He")
+            Compare43 = self.dataset.MainDataset.filter_by_attrs(description=conf.Variable_names["4He/3He output file"])
             inputc = self.dataset.MainDataset.filter_by_attrs(description="input43He")
             # Create extra window to ask information from the user
             self.windowParam = U_interface.WinExtraParameters(500, 400, text='43He plot',fixed=False)
@@ -2464,7 +2464,7 @@ class GraphWin(pvqt.MainWindow):
                         self.TableWindow = U_interface.WinExtraParameters(1000, 800,'Load data...')
                         #Help sentence 
                         Lay = QVBoxLayout()
-                        if self.fileName == 'Compare43He.csv': 
+                        if self.fileName == conf.Variable_names["4He/3He output file"]: 
                             self.He43_object = out.Data_43He(self.tableData.Table)
                             Lay.addWidget(self.He43_object.Splitter)
                         else:
@@ -2707,7 +2707,7 @@ class GraphWin(pvqt.MainWindow):
             #### Then plot the data ####
             data_cleaned = np.array(dataSelected.values)
         
-            if self.fileName == 'Compare43He.csv':
+            if self.fileName == conf.Variable_names["4He/3He output file"]:
                 cmap = plt.get_cmap('hsv')
                 colors = [cmap(i*1/nbSamples) for i in range(len(nbGrain_per_sample)) for j in range(int(nbGrain_per_sample[i][0]))]
                 Headers = ['\u03A3F3He', 'Rstep/Rbulk']

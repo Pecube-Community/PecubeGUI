@@ -328,7 +328,7 @@ class apatite(QWidget):
             Array = np.zeros((nSteps,1))
             Duration = np.asarray(self.Param.DParameters['Duration1'])
             Heating = np.asarray(self.Param.DParameters['Heating1'])
-            F3He = np.transpose(Array*float(self.Param.DParameters['F3He']))[0] 
+            F3He = np.asarray(self.Param.DParameters['F3He']) 
             DF3He = np.transpose(Array*float(self.Param.DParameters['DF3He']))[0] 
             RsRb = np.transpose(Array*float(self.Param.DParameters['RsRb']))[0]
             DRsRb = np.transpose(Array*float(self.Param.DParameters['DRsRb']))[0]

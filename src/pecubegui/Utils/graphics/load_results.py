@@ -137,8 +137,8 @@ class dataSets:
                 # Merge datasets
                 self.MainDataset = xr.merge([self.MainDataset,dataset2])
                 
-            if "Compare43He.csv" in self.fileList:
-                dataFrame = pd.read_csv(os.path.join(self.Output_path,"Compare43He.csv"),index_col=False)
+            if conf.Variable_names["4He/3He output file"] in self.fileList:
+                dataFrame = pd.read_csv(os.path.join(self.Output_path,conf.Variable_names["4He/3He output file"]),index_col=False)
                 dataset2 = dataFrame.to_xarray()
                 dataset2 = dataset2.rename({"SAMPLE": 'Sample43Pred'})
                 # Add Thermochronometer ID in front of variable (Sample) name
@@ -146,13 +146,13 @@ class dataSets:
                 # dataset2 = dataset2.rename_vars(dict(zip(varNames,["ZHE"+n for n in varNames])))
                 # Assign variable attributes to filter later by name
                 for i in list(dataset2.keys()):
-                    dataset2[i].attrs = {"description": 'Compare43He'}
+                    dataset2[i].attrs = {"description": conf.Variable_names["4He/3He output file"]}
                 # Merge datasets
                 self.MainDataset = xr.merge([self.MainDataset,dataset2])
              
              # Read input 43 profiles
-            if conf.Variable_names["43_inputFile"] in self.fileList:
-                dataFrame = pd.read_csv(os.path.join(self.Data_path,conf.Variable_names["43_inputFile"]),index_col=False)
+            if conf.Variable_names["4He/3He observation file"] in self.fileList:
+                dataFrame = pd.read_csv(os.path.join(self.Data_path,conf.Variable_names["4He/3He observation file"]),index_col=False)
                 dataset2 = dataFrame.to_xarray()
                 dataset2 = dataset2.rename({"SAMPLE": 'Sample43',
                                             "LON":"LON43",
