@@ -347,7 +347,7 @@ class GraphWin(pvqt.MainWindow):
         if os.path.exists(os.path.join(self.PecubePath,self.folderName,"output",conf.Variable_names["4He/3He output file"])):
             self.DataCombo.addItem("4He/3He data")
             self.dataFiles.append(conf.Variable_names["4He/3He output file"])
-            self.dataFiles.append(conf.Variable_names["43_inputFile"])
+            self.dataFiles.append(conf.Variable_names["4He/3He observation file"])
             
         if not self.DataCombo.currentText():
             self.DataCombo.addItem("Further data...\t")
