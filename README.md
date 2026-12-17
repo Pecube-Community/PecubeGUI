@@ -1,4 +1,9 @@
 # PecubeGUI
+
+[![License](https://img.shields.io/github/license/Pecube-Community/PecubeGUI?style=for-the-badge)](LICENSE)
+[![Documentation](https://img.shields.io/badge/docs-readthedoc.io-blue?style=for-the-badge)](https://pecubegui-doc.readthedocs.io/en/latest/index.html#)
+[![Reference Paper](https://img.shields.io/badge/Reference-paper-green?style=for-the-badge)](https://doi.org/10.5194/egusphere-2026-2286)
+
 Graphical user interface for Pecube.
 
 | Version: 1.0.0
