@@ -4620,7 +4620,11 @@ class WindowParameters(QWidget, object):
                     store_input(self, {'Raster_flag': str(self.Raster_flag)})
                     self.topo_file_nameEdit1.setText(self.extracted_Fnames[-1][:-4])
                     path = os.path.join(self.PFolder,"data",self.topo_file_nameEdit1.text()+'.tif')
-                    elevation,nx,ny,dlon,dlat,lon0,lat0 = GIS.load_raster_file(path)
+                    try:
+                        elevation,nx,ny,dlon,dlat,lon0,lat0 = GIS.load_raster_file(path)
+                    except AttributeError:
+                        QErrorMessage(self).showMessage("Issue when reading DEM file. Check that the file exists and is not empty.")
+                        return
                     self.nxEdit2.setText(str(nx))
                     self.nyEdit3.setText(str(ny))
                     self.lon0Edit4.setText(str(round(lon0,6)))
@@ -4677,7 +4681,6 @@ class WindowParameters(QWidget, object):
         try:
             self.get_topo = MapWindow(self)
         except Exception as E:
-            raise
             QErrorMessage(self).showMessage("Get Topo function encountered an error when trying to open: <br>"+
                                             str(type(E)) + "<br>" +
                                             str(E.args))
@@ -5967,7 +5970,8 @@ class MapWindow(QWidget):
         else:
             QErrorMessage(self).showMessage("API key not found in root directory. <br>"+
                                             "Please, first request an API key from OpenTopography.org and follow instruction in the PecubeGUI documentation. <br>"+
-                                            "If you have an API key, then make sure to save the key in a text file called OpenTopoKey.txt (in the root directory)")
+                                            "If you have an API key, then make sure to save the key in a text file called OpenTopoKey.txt (in the root directory)."+
+                                            os.path.join(conf.FolderPath))
             return
         
         lower_left = self.lat0
